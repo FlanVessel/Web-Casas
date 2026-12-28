@@ -8,11 +8,13 @@
 <meta name="theme-color" content="#17382f">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Villas del Ángel · Residencia en venta | Altura Patrimonial">
-<meta property="og:description" content="Una residencia de amplios espacios en una privada de 11 casas. Capultitlán, Toluca. $5,200,000 MXN.">
-<meta property="og:image" content="https://villas-del-angel-toluca.pinkcrown262145.chatgpt.site/assets/photos/01.webp">
+<meta property="og:description" content="Residencia en privada de 11 casas, Capultitlán, Toluca. $5,200,000 MXN. Imagen ilustrativa; vehículos no incluidos.">
+<meta property="og:image" content="https://alturapatrimonial.com.mx/assets/staging/fachada-principal.webp">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://alturapatrimonial.com.mx/">
+<meta property="og:url" content="https://alturapatrimonial.com.mx/">
 <link rel="preload" href="assets/fonts/PlayfairDisplay_700Bold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="assets/photos/01.webp" as="image">
+<link rel="preload" href="assets/staging/fachada-principal.webp" as="image">
 <link rel="icon" type="image/png" href="assets/brand/favicon.png">
 <link rel="stylesheet" href="styles.css">
 <script src="app.js" defer></script>
@@ -25,7 +27,7 @@
       <img class="altura-symbol" src="assets/brand/altura-symbol.png" alt="" width="390" height="316">
       <img class="altura-wordmark" src="assets/brand/altura-wordmark.png" alt="" width="490" height="151">
     </a>
-    <nav aria-label="Navegación principal"><a href="#residencia">La residencia</a><a href="#galeria">Galería</a><a href="#recorrido">Video</a><a href="#ficha">Ficha técnica</a></nav>
+    <nav aria-label="Navegación principal"><a href="#residencia">La residencia</a><a href="#imagina">Imagina</a><a href="#galeria">Galería</a><a href="#recorrido">Video</a><a href="#ficha">Ficha técnica</a></nav>
     <a class="btn btn-green nav-contact" href="https://wa.me/525580058386?text=Hola%2C%20me%20interesa%20la%20residencia%20en%20Villas%20del%20%C3%81ngel.%20%C2%BFPodemos%20agendar%20una%20visita%3F" target="_blank" rel="noopener">Agendar visita</a>
   </div>
 </header>
@@ -39,11 +41,11 @@
     <div class="hero-price"><span>Precio de venta</span><strong>$5,200,000 <small>MXN</small></strong></div>
     <div class="hero-actions">
       <a class="btn btn-gold" href="https://wa.me/525580058386?text=Hola%2C%20me%20interesa%20la%20residencia%20en%20Villas%20del%20%C3%81ngel.%20%C2%BFPodemos%20agendar%20una%20visita%3F" target="_blank" rel="noopener">Agendar visita</a>
-      <a class="btn btn-outline" href="#recorrido">Ver recorrido</a>
+      <a class="btn btn-outline" href="#imagina">Imagina tu vida aquí</a>
     </div>
     <p class="hero-note">Atención e informes: <a href="tel:+525580058386">55 8005 8386</a></p>
   </div>
-  <div class="hero-image"><img src="assets/photos/01.webp" alt="Fachada real de la residencia de dos niveles con jardín frontal y estacionamiento cubierto" width="1448" height="1086" fetchpriority="high"><button class="photo-view" type="button" data-open-photo="0">Ver fotografías</button></div>
+  <div class="hero-image"><div class="hero-visual"><img src="assets/staging/fachada-principal.webp" alt="Ambientación virtual ilustrativa de la residencia con dos autos bajo techo y uno en el jardín frontal" width="1672" height="941" fetchpriority="high"><span class="hero-image-label">Ambientación virtual ilustrativa · Vehículos no incluidos</span><button class="photo-view" type="button" data-open-photo="0">Ver fotografías reales</button></div></div>
 </section>
 <section class="metrics" aria-label="Características principales">
   <div class="metric"><strong>302 <small>m²</small></strong><span>Terreno aprox.</span></div>
@@ -52,6 +54,60 @@
   <div class="metric"><strong>3 + 1</strong><span>Baños completos y medio baño</span></div>
   <div class="metric"><strong>3</strong><span>Estacionamientos</span></div>
 </section>
+
+<section class="imagine-section" id="imagina" aria-labelledby="imagine-title">
+  <div class="section imagine-inner">
+    <div class="imagine-header">
+      <div><div class="eyebrow ink"><span class="rule"></span> DESCUBRE SUS POSIBILIDADES</div><h2 id="imagine-title">Imagina tu vida aquí.</h2><p>Desliza sobre cada fotografía para explorar cómo podría sentirse la residencia con una ambientación contemporánea.</p></div>
+      <div class="stage-progress"><span id="stage-progress-label" aria-live="polite">1 de 8 espacios explorados</span><progress id="stage-progress" value="1" max="8" aria-labelledby="stage-progress-label"></progress></div>
+    </div>
+    <div class="stage-tabs" role="group" aria-label="Elige un espacio">
+      <button type="button" class="stage-tab active" data-room="sala" aria-pressed="true">Sala</button>
+      <button type="button" class="stage-tab" data-room="fachada" aria-pressed="false">Estacionamiento</button>
+      <button type="button" class="stage-tab" data-room="sala-amplia" aria-pressed="false">Sala amplia</button>
+      <button type="button" class="stage-tab" data-room="escalera" aria-pressed="false">Sala y escalera</button>
+      <button type="button" class="stage-tab" data-room="comedor" aria-pressed="false">Comedor</button>
+      <button type="button" class="stage-tab" data-room="cocina" aria-pressed="false">Cocina</button>
+      <button type="button" class="stage-tab" data-room="recamara" aria-pressed="false">Recámara</button>
+      <button type="button" class="stage-tab" data-room="jardin" aria-pressed="false">Jardín</button>
+    </div>
+    <div class="stage-grid">
+      <div class="stage-visual">
+        <div id="stage-comparison" class="stage-comparison" style="--split:50%">
+          <img id="stage-before" class="stage-before" src="assets/photos/03.webp" alt="Fotografía real de la sala sin mobiliario" width="1600" height="1200" loading="lazy">
+          <img id="stage-after" class="stage-after" src="assets/staging/sala.webp" alt="Propuesta de decoración virtual para la sala" width="1448" height="1086" loading="lazy">
+          <span class="stage-image-label stage-real-label">Fotografía real</span>
+          <span class="stage-image-label stage-virtual-label">Ambientación virtual</span>
+          <div class="stage-divider" aria-hidden="true"><span class="stage-handle">‹ &nbsp; ›</span></div>
+          <input type="range" id="stage-range" aria-label="Comparar fotografía real con ambientación virtual" aria-valuetext="Mitad fotografía real, mitad ambientación virtual" min="0" max="100" value="50" step="1">
+        </div>
+        <div class="stage-view-controls" role="group" aria-label="Vista de la propiedad">
+          <button type="button" data-split="100" aria-pressed="false">Foto real</button>
+          <button type="button" data-split="50" aria-pressed="true">Comparar</button>
+          <button type="button" data-split="0" aria-pressed="false">Ambientación</button>
+        </div>
+        <p class="stage-disclaimer">Ambientaciones virtuales ilustrativas. Mobiliario, decoración y vehículos no incluidos. Las imágenes no representan mediciones exactas.</p>
+      </div>
+      <aside class="stage-story" aria-live="polite">
+        <div>
+          <span class="stage-kicker">ESTILO CONTEMPORÁNEO</span>
+          <h3 id="stage-room-title">Sala de doble altura</h3>
+          <p id="stage-room-story">Imagina una tarde tranquila con tus seres queridos bajo el extraordinario entrepiso circular de madera.</p>
+          <div class="stage-fav-controls">
+            <button type="button" id="stage-favorite" class="stage-favorite" aria-pressed="false">Marcar como mi espacio favorito</button>
+            <p id="stage-favorite-text" class="stage-favorite-text" hidden></p>
+          </div>
+        </div>
+        <div class="stage-actions">
+          <button type="button" id="stage-next" class="btn btn-green">Explorar siguiente espacio</button>
+          <a id="stage-visit" class="btn stage-visit" href="https://wa.me/525580058386?text=Hola%2C%20me%20gustar%C3%ADa%20conocer%20la%20residencia%20en%20Villas%20del%20%C3%81ngel." target="_blank" rel="noopener">Agendar visita</a>
+        </div>
+      </aside>
+    </div>
+    <noscript><p>Las fotografías reales también están disponibles en la galería y en la ficha técnica. Activa JavaScript para explorar todas las comparaciones.</p></noscript>
+  </div>
+</section>
+
 <section class="section residence" id="residencia">
   <div class="section-heading">
     <div class="eyebrow ink"><span class="rule"></span> CONOCE LA PROPIEDAD</div>
@@ -81,7 +137,7 @@
   <div class="section">
     <div class="section-heading gallery-heading">
       <div><div class="eyebrow ink"><span class="rule"></span> FOTOGRAFÍAS REALES</div><h2>Recorre cada espacio.</h2></div>
-      <p>Explora las imágenes de la propiedad y abre cualquier fotografía para verla a detalle.</p>
+      <p>Explora las fotografías de la propiedad y las vistas de referencia.</p>
     </div>
     <div id="filters" class="filters" aria-label="Filtrar fotografías">
       <button type="button" class="filter active" data-category="all" aria-pressed="true">Todas</button>
@@ -91,14 +147,14 @@
       <button type="button" class="filter" data-category="privada" aria-pressed="false">Recámaras y baños</button>
     </div>
     <div class="gallery-grid" id="gallery" aria-live="polite"></div>
-    <div class="gallery-bottom"><button type="button" class="btn btn-green" id="show-all">Ver las 19 fotografías</button></div>
+    <div class="gallery-bottom"><button type="button" class="btn btn-green" id="show-all">Ver las 22 fotografías</button></div>
     <noscript><p>Activa JavaScript para utilizar la galería interactiva. Las fotografías de la propiedad también están disponibles en la ficha inmobiliaria.</p></noscript>
   </div>
 </section>
 <section id="recorrido" class="video-section">
   <div class="section video-inner">
-    <div class="video-heading"><div class="eyebrow"><span class="rule"></span> VIDEO DE LA RESIDENCIA</div><h2>Tu próximo hogar<br>está aquí.</h2><p>Conoce la fachada, las áreas sociales, la cocina renovada, el jardín y las recámaras en un recorrido fotográfico animado de 58 segundos.</p><a class="btn btn-gold" href="https://wa.me/525580058386?text=Hola%2C%20me%20interesa%20la%20casa%20en%20Villas%20del%20%C3%81ngel.%20Quisiera%20agendar%20una%20visita." target="_blank" rel="noopener">Quiero conocerla</a></div>
-    <div class="video-frame"><video controls playsinline preload="none" poster="assets/photos/01.webp" aria-label="Video de recorrido por Villas del Ángel"><source src="assets/Recorrido_Villas_del_Angel.mp4" type="video/mp4">Tu navegador no admite video HTML5. <a href="assets/Recorrido_Villas_del_Angel.mp4">Descargar video</a>.</video><p class="video-caption">Recorrido audiovisual con fotografías reales · 58 segundos</p></div>
+    <div class="video-heading"><div class="eyebrow"><span class="rule"></span> VIDEO DE LA RESIDENCIA</div><h2>Tu próximo hogar<br>está aquí.</h2><p>Explora la residencia en un recorrido completo de 1 minuto y 53 segundos: fotografías de la propiedad y propuestas de ambientación virtual.</p><a class="btn btn-gold" href="https://wa.me/525580058386?text=Hola%2C%20me%20interesa%20la%20casa%20en%20Villas%20del%20%C3%81ngel.%20Quisiera%20agendar%20una%20visita." target="_blank" rel="noopener">Quiero conocerla</a></div>
+    <div class="video-frame"><video controls playsinline preload="none" poster="assets/staging/fachada-principal.webp" aria-label="Video Imagina tu vida aquí"><source src="assets/Recorrido_completo_Imagina_tu_vida_aqui.mp4" type="video/mp4">Tu navegador no admite video HTML5. <a href="assets/Recorrido_completo_Imagina_tu_vida_aqui.mp4">Descargar video</a>.</video><p class="video-caption">Fotografías y ambientaciones virtuales ilustrativas · 1:53. <a class="real-video-link" href="assets/Imagina_tu_vida_aqui_Villas_del_Angel.mp4">Ver versión breve (58 s)</a> · <a class="real-video-link" href="assets/Recorrido_Villas_del_Angel.mp4">Ver recorrido solo con fotografías reales</a>.</p></div>
   </div>
 </section>
 <section class="section technical" id="ficha">
@@ -116,7 +172,7 @@
     </div>
     <aside class="details-panel condo"><h3>La privada</h3><ul><li>Solo 11 residencias</li><li>Vigilancia privada las 24 horas</li><li>Portón de acceso</li><li>Salón de fiestas</li></ul><hr><div class="price-small"><span>Precio de venta</span><strong>$5,200,000 MXN</strong><span>Mantenimiento mensual</span><strong class="maintenance">$2,500 MXN</strong></div></aside>
   </div>
-  <div class="download-panel"><div><h3>Ficha inmobiliaria completa</h3><p>Descarga el catálogo de ocho páginas con fotografías y todos los detalles.</p></div><a class="btn btn-green" href="assets/Ficha_Inmobiliaria_Villas_del_Angel.pdf" download>Descargar PDF</a></div>
+  <div class="download-panel"><div><h3>Ficha inmobiliaria completa</h3><p>Descarga el catálogo de once páginas con fotografías, ficha técnica y tres comparaciones de ambientación.</p></div><a class="btn btn-green" href="assets/Ficha_Inmobiliaria_Villas_del_Angel.pdf" download>Descargar PDF</a></div>
   <p class="fineprint">Las superficies son aproximadas y deberán ratificarse con la documentación de la propiedad.</p>
 </section>
 <section class="visit" id="ubicacion">

@@ -18,10 +18,13 @@ const photos = [
   {file:'16', title:'Recámara principal', category:'privada', alt:'Recámara principal con vista a áreas verdes'},
   {file:'17', title:'Vestidor principal', category:'privada', alt:'Vestidor independiente con amplios espacios de guardado'},
   {file:'18', title:'Baño principal', category:'privada', alt:'Baño principal con doble lavabo y regadera'},
-  {file:'19', title:'Tina de hidromasaje y cúpula', category:'privada', alt:'Tina de hidromasaje bajo cúpula de ladrillo'}
+  {file:'19', title:'Tina de hidromasaje y cúpula', category:'privada', alt:'Tina de hidromasaje bajo cúpula de ladrillo'},
+  {file:'archivo-fachada',title:'Fachada frontal · Vista de referencia',category:'exterior',alt:'Vista frontal de referencia de la casa'},
+  {file:'archivo-sala',title:'Sala longitudinal · Vista de referencia',category:'social',alt:'Vista de referencia de la sala longitudinal'},
+  {file:'archivo-escalera',title:'Escalera y área social · Vista de referencia',category:'social',alt:'Vista de referencia de la escalera y el área social'}
 ];
 const path = photo => 'assets/photos/' + photo.file + '.webp';
-const curated = [0,2,7,9,5,15,1,6,8,4,3,10,11,12,13,14,16,17,18];
+const curated = [0,2,7,9,5,15,1,6,8,4,3,10,11,12,13,14,16,17,18,19,20,21];
 const gallery = document.querySelector('#gallery');
 const filters = document.querySelectorAll('.filter');
 const showAll = document.querySelector('#show-all');
@@ -68,3 +71,64 @@ dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault()
 let touchStart=null;large.addEventListener('touchstart',e=>{if(e.touches.length===1)touchStart=e.touches[0].clientX;},{passive:true});
 large.addEventListener('touchend',e=>{if(touchStart===null)return;const delta=e.changedTouches[0].clientX-touchStart;touchStart=null;if(Math.abs(delta)>45)move(delta>0?-1:1);},{passive:true});
 renderGallery();
+
+// Accessible before/after tour; the visitor's preferences remain in this page.
+(function setupImagine(){
+  const comparison=document.querySelector('#stage-comparison');
+  if(!comparison)return;
+  const rooms=[
+    {id:'sala',photo:'03',label:'Sala',title:'Sala de doble altura',story:'Imagina una tarde tranquila con tus seres queridos bajo el extraordinario entrepiso circular de madera.'},
+    {id:'fachada',photo:'archivo-fachada',archive:true,label:'Estacionamiento',title:'Un espacio para tres autos',story:'Visualiza dos automóviles bajo techo y uno en el jardín frontal. Los vehículos son ilustrativos y no están incluidos en la venta.'},
+    {id:'sala-amplia',photo:'archivo-sala',archive:true,label:'Sala amplia',title:'Una sala para vivirla',story:'Esta perspectiva permite imaginar la amplitud longitudinal de la sala, de aproximadamente ocho metros, con mobiliario cálido y contemporáneo.'},
+    {id:'escalera',photo:'archivo-escalera',archive:true,label:'Sala y escalera',title:'Una planta baja conectada',story:'Imagina una galería de cuadros familiares junto a la escalera, el comedor al fondo y la sala a la derecha.'},
+    {id:'comedor',photo:'09',label:'Comedor',title:'Momentos alrededor de la mesa',story:'Una mesa que reúne a quienes más quieres, junto a la luz natural y la vista al jardín.'},
+    {id:'cocina',photo:'08',label:'Cocina',title:'Los pequeños rituales de cada día',story:'El aroma del café y un desayuno sin prisa en una cocina integral renovada. La decoración es ilustrativa; los muebles fijos corresponden a la fotografía real.'},
+    {id:'recamara',photo:'16',label:'Recámara',title:'Tu espacio para descansar',story:'Una recámara acogedora y luminosa, con vistas a las áreas verdes de la privada.'},
+    {id:'jardin',photo:'10',label:'Jardín',title:'Tardes al aire libre',story:'Visualiza un momento de descanso al aire libre, junto al muro de piedra y la palmera del jardín posterior.'}
+  ];
+  const tabs=[...document.querySelectorAll('.stage-tab')], controls=[...document.querySelectorAll('[data-split]')];
+  const before=document.querySelector('#stage-before'),after=document.querySelector('#stage-after'),range=document.querySelector('#stage-range');
+  const title=document.querySelector('#stage-room-title'),story=document.querySelector('#stage-room-story');
+  const realLabel=document.querySelector('.stage-real-label'),realControl=document.querySelector('[data-split="100"]');
+  const progress=document.querySelector('#stage-progress'),progressLabel=document.querySelector('#stage-progress-label');
+  const favoriteBtn=document.querySelector('#stage-favorite'),favoriteText=document.querySelector('#stage-favorite-text'),nextBtn=document.querySelector('#stage-next'),visit=document.querySelector('#stage-visit');
+  let active=0,favorite=null;const seen=new Set([rooms[0].id]);
+  function setSplit(value){
+    const split=Math.max(0,Math.min(100,Number(value)));
+    range.value=String(split);comparison.style.setProperty('--split',split+'%');
+    comparison.classList.toggle('is-real',split===100);comparison.classList.toggle('is-virtual',split===0);
+    const label=rooms[active].archive?'vista de referencia':'fotografía real';
+    range.setAttribute('aria-valuetext',split===100?'Solo '+label:split===0?'Solo ambientación virtual':split+' % '+label+', '+(100-split)+' % ambientación virtual');
+    controls.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.split)===split)));
+  }
+  function updateFavorite(){
+    const selected=favorite===rooms[active].id;
+    favoriteBtn.setAttribute('aria-pressed',String(selected));
+    favoriteBtn.textContent=selected?'Quitar de favoritos':'Marcar como mi espacio favorito';
+    favoriteText.hidden=!favorite;
+    if(favorite){
+      const name=rooms.find(r=>r.id===favorite).label;
+      favoriteText.textContent='Tu espacio favorito: '+name+'.';
+    }
+    const message=favorite?'Hola, me gustaría agendar una visita a la residencia en Villas del Ángel. Mi espacio favorito es: '+rooms.find(r=>r.id===favorite).label+'.':'Hola, me gustaría agendar una visita a la residencia en Villas del Ángel.';
+    visit.href='https://wa.me/525580058386?text='+encodeURIComponent(message);
+  }
+  function selectRoom(index){
+    if(index<0||index>=rooms.length)return;
+    active=index;const room=rooms[active];seen.add(room.id);
+    tabs.forEach((b,i)=>{b.classList.toggle('active',i===active);b.setAttribute('aria-pressed',String(i===active))});
+    before.src='assets/photos/'+room.photo+'.webp';before.alt=(room.archive?'Vista de referencia: ':'Fotografía real: ')+room.title;
+    realLabel.textContent=room.archive?'Vista de referencia':'Fotografía real';realControl.textContent=room.archive?'Vista de referencia':'Foto real';
+    after.src='assets/staging/'+room.id+'.webp';after.alt='Ambientación virtual ilustrativa: '+room.title;
+    title.textContent=room.title;story.textContent=room.story;
+    progress.max=rooms.length;progress.value=seen.size;progressLabel.textContent=seen.size===rooms.length?'¡Has explorado los ocho espacios!':seen.size+' de '+rooms.length+' espacios explorados';
+    nextBtn.textContent=active===rooms.length-1?'Volver a la sala':'Explorar siguiente espacio';
+    setSplit(50);updateFavorite();
+  }
+  tabs.forEach((b,i)=>b.addEventListener('click',()=>selectRoom(i)));
+  range.addEventListener('input',()=>setSplit(range.value));
+  controls.forEach(b=>b.addEventListener('click',()=>setSplit(b.dataset.split)));
+  nextBtn.addEventListener('click',()=>selectRoom((active+1)%rooms.length));
+  favoriteBtn.addEventListener('click',()=>{favorite=favorite===rooms[active].id?null:rooms[active].id;updateFavorite()});
+  selectRoom(0);
+})();
